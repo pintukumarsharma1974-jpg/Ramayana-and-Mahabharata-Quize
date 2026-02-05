@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hindu Mythology Quiz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255, 215, 0, 0.05) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, rgba(255, 69, 0, 0.05) 2px, transparent 2px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.3),
+                0 0 30px rgba(255, 87, 34, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(255, 87, 34, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+        
+        .header {
+            background: linear-gradient(45deg, #1a237e, #b71c1c);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 215, 0, 0.8), 
+                transparent);
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 215, 0, 0.8), 
+                transparent);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+
+        .header h1::before, .header h1::after {
+            content: '❖';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 215, 0, 0.8);
+            font-size: 1.5rem;
+        }
+
+        .header h1::before {
+            left: -10px;
+        }
+
+        .header h1::after {
+            right: -10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+        
+        .header-icon {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 2.5rem;
+            opacity: 0.9;
+            color: rgba(255, 215, 0, 0.9);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Language Selector Styles */
+        .language-selector {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 5px 10px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .language-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 100px;
+            justify-content: center;
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .language-btn.active {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 215, 0, 0.8);
+            box-shadow: 
+                0 0 20px rgba(255, 215, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .language-btn i {
+            font-size: 1rem;
+        }
+
+        /* Difficulty Selector */
+        .difficulty-selector {
+            margin: 25px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .difficulty-label {
+            font-size: 1.3rem;
+            color: #1a237e;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, #1a237e, #b71c1c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .difficulty-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .difficulty-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .difficulty-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+            transition: left 0.5s;
+        }
+
+        .difficulty-btn:hover::before {
+            left: 100%;
+        }
+
+        .difficulty-btn.easy {
+            background: linear-gradient(45deg, #4CAF50, #2E7D32);
+            color: white;
+        }
+
+        .difficulty-btn.medium {
+            background: linear-gradient(45deg, #FF9800, #F57C00);
+            color: white;
+        }
+
+        .difficulty-btn.hard {
+            background: linear-gradient(45deg, #F44336, #C62828);
+            color: white;
+        }
+
+        .difficulty-btn.active {
+            transform: scale(1.1);
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.3),
+                0 0 20px rgba(255, 215, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1.1); }
+            50% { transform: scale(1.15); }
+        }
+
+        @media (max-width: 768px) {
+            .language-selector {
+                position: relative;
+                top: 0;
+                left: 0;
+                justify-content: center;
+                margin-top: 15px;
+                background: transparent;
+                backdrop-filter: none;
+            }
+            
+            .header-icon {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-top: 15px;
+            }
+            
+            .header {
+                padding-bottom: 15px;
+            }
+
+            .difficulty-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .difficulty-btn {
+                width: 200px;
+            }
+        }
+        
+        .content {
+            padding: 35px;
+            min-height: 550px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .dashboard h2 {
+            color: #1a237e;
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .dashboard h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #1a237e, #b71c1c);
+            border-radius: 2px;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin: 35px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 25px 20px;
+            width: 30%;
+            min-width: 200px;
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1a237e, #b71c1c);
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+        
+        .stat-box i {
+            font-size: 2.8rem;
+            color: #b71c1c;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-box h3 {
+            font-size: 1.4rem;
+            color: #1a237e;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .stat-box p {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-box .stat-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 8px;
+            font-weight: normal;
+        }
+        
+        /* Button Styles */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #1a237e, #b71c1c);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            margin: 10px 0;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            min-width: 200px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            background: linear-gradient(45deg, #1a237e, #d32f2f);
+        }
+
+        .btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+        
+        .btn i {
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover i {
+            transform: scale(1.2);
+        }
+        
+        .btn-restart {
+            background: linear-gradient(45deg, #388e3c, #1b5e20);
+        }
+
+        .btn-restart:hover {
+            background: linear-gradient(45deg, #388e3c, #2e7d32);
+        }
+        
+        .btn-exit {
+            background: linear-gradient(45deg, #d32f2f, #b71c1c);
+        }
+
+        .btn-exit:hover {
+            background: linear-gradient(45deg, #d32f2f, #c62828);
+        }
+        
+        /* Quiz Styles */
+        .quiz-container {
+            display: none;
+        }
+        
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 20px 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .quiz-info {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .info-box {
+            background: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: #1a237e;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            min-width: 140px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .info-box i {
+            color: #b71c1c;
+        }
+        
+        .timer {
+            background: linear-gradient(45deg, #ffebee, #ffcdd2);
+            color: #d32f2f;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            min-width: 140px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .timer.warning {
+            animation: timerPulse 1s infinite;
+            background: linear-gradient(45deg, #ffcdd2, #ff5252);
+            color: white;
+        }
+
+        @keyframes timerPulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 
+                    0 4px 15px rgba(0, 0, 0, 0.1),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 
+                    0 6px 20px rgba(255, 0, 0, 0.2),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            }
+        }
+        
+        .question-box {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 35px;
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .question-box::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(to bottom, #1a237e, #b71c1c);
+        }
+        
+        .question-box h3 {
+            font-size: 1.8rem;
+            color: #1a237e;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+        
+        .question-category {
+            display: inline-block;
+            background: linear-gradient(45deg, #b71c1c, #d32f2f);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(183, 28, 28, 0.2);
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+        
+        @media (max-width: 768px) {
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .option {
+            background: white;
+            padding: 22px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            border: 2px solid #e0e0e0;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .option::before {
+            content: attr(data-letter);
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(45deg, #1a237e, #3949ab);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .option span {
+            display: block;
+            margin-left: 50px;
+            line-height: 1.4;
+        }
+
+        .option:hover {
+            background: #f5f5f5;
+            transform: translateY(-3px);
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border-color: #1a237e;
+        }
+        
+        .option.selected {
+            background: #e3f2fd;
+            border-color: #1a237e;
+            font-weight: bold;
+            transform: translateY(-3px);
+            box-shadow: 
+                0 8px 25px rgba(26, 35, 126, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+        
+        .option.correct {
+            background: linear-gradient(45deg, #e8f5e9, #c8e6c9);
+            border-color: #388e3c;
+            animation: correctPulse 0.6s ease;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        
+        .option.wrong {
+            background: linear-gradient(45deg, #ffebee, #ffcdd2);
+            border-color: #d32f2f;
+            animation: wrongShake 0.5s ease;
+        }
+
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid #e0e0e0;
+        }
+        
+        /* Results Styles */
+        .results-container {
+            display: none;
+            text-align: center;
+        }
+        
+        .results-container h2 {
+            color: #1a237e;
+            margin-bottom: 35px;
+            font-size: 2.5rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .results-container h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, #1a237e, #b71c1c);
+            border-radius: 2px;
+        }
+        
+        .score-display {
+            font-size: 5.5rem;
+            font-weight: bold;
+            color: #b71c1c;
+            margin: 35px 0;
+            text-shadow: 
+                2px 2px 4px rgba(0, 0, 0, 0.2),
+                0 0 20px rgba(255, 87, 34, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+
+        .score-display::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, 
+                transparent 45%, 
+                rgba(255, 215, 0, 0.2) 50%, 
+                transparent 55%);
+            animation: scoreShine 3s infinite linear;
+            border-radius: 10px;
+            z-index: -1;
+        }
+
+        @keyframes scoreShine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        
+        .score-message {
+            font-size: 1.6rem;
+            margin-bottom: 35px;
+            color: #333;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .results-details {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            text-align: left;
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .results-details::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #1a237e, #b71c1c);
+        }
+        
+        .results-details h3 {
+            color: #1a237e;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(183, 28, 28, 0.3);
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            transition: background-color 0.3s ease;
+        }
+
+        .result-item:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+            border-radius: 5px;
+            padding: 15px 10px;
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .result-category {
+            font-weight: 600;
+            color: #1a237e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .result-category i {
+            color: #b71c1c;
+            font-size: 1.2rem;
+        }
+        
+        .result-score {
+            font-weight: bold;
+            color: #b71c1c;
+            font-size: 1.2rem;
+        }
+
+        /* Feedback Modal */
+        .feedback-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .feedback-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.5),
+                0 0 50px rgba(255, 215, 0, 0.3);
+            animation: modalAppear 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes modalAppear {
+            0% { transform: scale(0.5) translateY(-50px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .feedback-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #1a237e, #b71c1c);
+        }
+
+        .feedback-content h3 {
+            color: #1a237e;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .feedback-content p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Progress Indicator */
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 6px;
+            margin: 25px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #1a237e, #b71c1c);
+            border-radius: 6px;
+            width: 0%;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.4) 50%, 
+                transparent 100%);
+            animation: progressShine 2s infinite linear;
+        }
+
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Level Badge */
+        .level-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(45deg, #1a237e, #b71c1c);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(26, 35, 126, 0.3);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 2px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, #1a237e, #b71c1c);
+            border-radius: 2px;
+        }
+
+        .footer p {
+            margin: 5px 0;
+        }
+
+        /* Achievement Badge */
+        .achievement-badge {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #1a237e;
+            padding: 15px 20px;
+            border-radius: 15px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                0 0 20px rgba(255, 215, 0, 0.5);
+            z-index: 1000;
+            display: none;
+            animation: achievementSlide 0.5s ease;
+            max-width: 300px;
+            border: 2px solid rgba(255, 215, 0, 0.8);
+        }
+
+        @keyframes achievementSlide {
+            0% { transform: translateX(100%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        .achievement-badge h4 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .achievement-badge p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Feedback Modal -->
+    <div class="feedback-modal" id="feedbackModal">
+        <div class="feedback-content">
+            <h3 id="feedbackTitle">Congratulations!</h3>
+            <p id="feedbackMessage">You've completed the quiz!</p>
+            <div class="btn" id="modalCloseBtn">Continue</div>
+        </div>
+    </div>
+
+    <!-- Achievement Badge -->
+    <div class="achievement-badge" id="achievementBadge">
+        <h4><i class="fas fa-trophy"></i> Achievement Unlocked!</h4>
+        <p id="achievementMessage">First Quiz Completed</p>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="language-selector">
+                <button class="language-btn active" id="langEnglish">
+                    <i class="fas fa-globe"></i> English
+                </button>
+                <button class="language-btn" id="langHindi">
+                    <i class="fas fa-globe"></i> हिन्दी
+                </button>
+            </div>
+            
+            <h1><i class="fas fa-om"></i> <span id="titleText">Hindu Mythology Quiz</span></h1>
+            <p id="subtitleText">Test your knowledge of Ramayan, Mahabharat, and Hindu Gods</p>
+            <div class="header-icon">
+                <i class="fas fa-book-open"></i>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Start Dashboard -->
+            <div class="dashboard" id="startDashboard">
+                <h2 id="welcomeText">Welcome to the Hindu Mythology Quiz</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 30px; max-width: 800px; line-height: 1.6;" id="welcomeDescription">
+                    Challenge yourself with questions from the great epics Ramayan and Mahabharat, 
+                    and test your knowledge about Hindu Gods and Goddesses. Each quiz features random 
+                    questions with a time limit to answer.
+                </p>
+                
+                <!-- Difficulty Selector -->
+                <div class="difficulty-selector">
+                    <div class="difficulty-label" id="difficultyLabel">Select Difficulty Level:</div>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn easy active" data-level="easy">
+                            <i class="fas fa-seedling"></i> Easy
+                        </button>
+                        <button class="difficulty-btn medium" data-level="medium">
+                            <i class="fas fa-mountain"></i> Medium
+                        </button>
+                        <button class="difficulty-btn hard" data-level="hard">
+                            <i class="fas fa-fire"></i> Hard
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Indicator -->
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                
+                <!-- Player Stats -->
+                <div class="level-badge" id="playerStats">
+                    <i class="fas fa-user-circle"></i>
+                    <div>
+                        <div>Level <span id="playerLevel">1</span></div>
+                        <div style="font-size: 0.8rem;">XP: <span id="playerXP">0</span>/<span id="xpNeeded">100</span></div>
+                    </div>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <i class="fas fa-infinity"></i>
+                        <h3 id="statUnlimited">Unlimited Questions</h3>
+                        <p>∞</p>
+                        <div class="stat-desc" id="statUnlimitedDesc">Randomly generated from database</div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-clock"></i>
+                        <h3 id="statTimeLimit">Time Limit</h3>
+                        <p id="timeLimitText">30s</p>
+                        <div class="stat-desc" id="statTimeLimitDesc">Per question</div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-trophy"></i>
+                        <h3 id="statHighScore">High Score</h3>
+                        <p id="highScore">0</p>
+                        <div class="stat-desc" id="statHighScoreDesc">Your personal best</div>
+                    </div>
+                </div>
+                
+                <div class="btn-container">
+                    <button class="btn" id="startBtn">
+                        <i class="fas fa-play-circle"></i> <span id="startBtnText">Start Quiz</span>
+                    </button>
+                    <button class="btn btn-restart" id="viewStatsBtn">
+                        <i class="fas fa-chart-bar"></i> <span id="statsBtnText">View Statistics</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Quiz Dashboard -->
+            <div class="quiz-container" id="quizDashboard">
+                <div class="quiz-header">
+                    <div class="quiz-info">
+                        <div class="info-box">
+                            <i class="fas fa-question-circle"></i>
+                            <span id="questionLabel">Question:</span> 
+                            <span id="currentQuestion">1</span>/<span id="totalQuestions">10</span>
+                        </div>
+                        <div class="info-box">
+                            <i class="fas fa-star"></i>
+                            <span id="scoreLabel">Score:</span> 
+                            <span id="currentScore">0</span>
+                        </div>
+                        <div class="info-box">
+                            <i class="fas fa-shield-alt"></i>
+                            <span id="difficultyLabel">Difficulty:</span> 
+                            <span id="currentDifficulty">Easy</span>
+                        </div>
+                    </div>
+                    <div class="timer" id="timerDisplay">
+                        <i class="fas fa-hourglass-half"></i> 
+                        <span id="timeLabel">Time:</span> 
+                        <span id="timer">30</span>s
+                    </div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="quizProgressBar"></div>
+                </div>
+                
+                <div class="question-box">
+                    <div class="question-category" id="questionCategory">Ramayan</div>
+                    <h3 id="questionText">Loading question...</h3>
+                </div>
+                
+                <div class="options-container" id="optionsContainer">
+                    <!-- Options will be dynamically added here -->
+                </div>
+                
+                <div class="quiz-controls">
+                    <button class="btn btn-exit" id="quitBtn">
+                        <i class="fas fa-sign-out-alt"></i> <span id="quitBtnText">Quit Quiz</span>
+                    </button>
+                    <button class="btn" id="nextBtn" disabled>
+                        <span id="nextBtnText">Next Question</span> <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Results Dashboard -->
+            <div class="results-container" id="resultsDashboard">
+                <h2 id="resultsTitle">Quiz Completed!</h2>
+                <div class="score-display" id="finalScore">0</div>
+                <div class="score-message" id="scoreMessage">Keep learning!</div>
+                
+                <div class="results-details">
+                    <h3 id="performanceTitle">Your Performance</h3>
+                    <div class="result-item">
+                        <span class="result-category">
+                            <i class="fas fa-question-circle"></i> 
+                            <span id="resultTotalLabel">Total Questions:</span>
+                        </span>
+                        <span class="result-score" id="resultTotal">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-category">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="resultCorrectLabel">Correct Answers:</span>
+                        </span>
+                        <span class="result-score" id="resultCorrect">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-category">
+                            <i class="fas fa-clock"></i>
+                            <span id="resultTimeLabel">Time Taken:</span>
+                        </span>
+                        <span class="result-score" id="resultTime">0s</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-category">
+                            <i class="fas fa-percentage"></i>
+                            <span id="resultAccuracyLabel">Accuracy:</span>
+                        </span>
+                        <span class="result-score" id="resultAccuracy">0%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-category">
+                            <i class="fas fa-chart-line"></i>
+                            <span id="resultBonusLabel">Difficulty Bonus:</span>
+                        </span>
+                        <span class="result-score" id="resultBonus">+0%</span>
+                    </div>
+                </div>
+                
+                <div class="btn-container">
+                    <button class="btn" id="playAgainBtn">
+                        <i class="fas fa-redo"></i> <span id="playAgainText">Play Again</span>
+                    </button>
+                    <button class="btn btn-restart" id="statsBtn">
+                        <i class="fas fa-chart-bar"></i> <span id="viewStatsText">View Stats</span>
+                    </button>
+                    <button class="btn btn-exit" id="exitBtn">
+                        <i class="fas fa-home"></i> <span id="mainMenuText">Main Menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p id="footerText1">Hindu Mythology Quiz | Test your knowledge of Ramayan, Mahabharat and Hindu Gods</p>
+            <p id="footerText2">All questions are based on traditional Hindu scriptures and mythology</p>
+            <p id="footerText3" style="margin-top: 10px; font-size: 0.8rem; color: #888;">
+                <i class="fas fa-history"></i> Last played: <span id="lastPlayed">Never</span> | 
+                <i class="fas fa-gamepad"></i> Quizzes taken: <span id="quizzesTaken">0</span>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced Quiz with Realism
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🕉️ Hindu Mythology Quiz Initializing...');
+            
+            // Language translations
+            const translations = {
+                en: {
+                    title: "Hindu Mythology Quiz",
+                    subtitle: "Test your knowledge of Ramayan, Mahabharat, and Hindu Gods",
+                    welcomeTitle: "Welcome to the Hindu Mythology Quiz",
+                    welcomeDesc: "Challenge yourself with questions from the great epics Ramayan and Mahabharat, and test your knowledge about Hindu Gods and Goddesses. Each quiz features random questions with a time limit to answer.",
+                    difficultyLabel: "Select Difficulty Level:",
+                    statUnlimited: "Unlimited Questions",
+                    statUnlimitedDesc: "Randomly generated from database",
+                    statTimeLimit: "Time Limit",
+                    statTimeLimitDesc: "Per question",
+                    statHighScore: "High Score",
+                    statHighScoreDesc: "Your personal best",
+                    startBtn: "Start Quiz",
+                    statsBtn: "View Statistics",
+                    questionLabel: "Question:",
+                    scoreLabel: "Score:",
+                    timeLabel: "Time:",
+                    quitBtn: "Quit Quiz",
+                    nextBtn: "Next Question",
+                    resultsTitle: "Quiz Completed!",
+                    performanceTitle: "Your Performance",
+                    resultTotalLabel: "Total Questions:",
+                    resultCorrectLabel: "Correct Answers:",
+                    resultTimeLabel: "Time Taken:",
+                    resultAccuracyLabel: "Accuracy:",
+                    resultBonusLabel: "Difficulty Bonus:",
+                    playAgainText: "Play Again",
+                    viewStatsText: "View Stats",
+                    mainMenuText: "Main Menu",
+                    footerText1: "Hindu Mythology Quiz | Test your knowledge of Ramayan, Mahabharat and Hindu Gods",
+                    footerText2: "All questions are based on traditional Hindu scriptures and mythology",
+                    scoreMessages: {
+                        excellent: "🎉 Excellent! You're a true scholar of Hindu mythology!",
+                        veryGood: "🌟 Very good! You have strong knowledge of Hindu epics!",
+                        good: "👍 Good effort! Keep learning about Hindu mythology!",
+                        keepStudying: "📚 Keep studying! Hindu mythology is vast and fascinating!"
+                    },
+                    backBtn: "Back to Main Menu",
+                    statQuizzes: "Quizzes Taken",
+                    statQuestions: "Questions Answered",
+                    statCorrect: "Correct Answers",
+                    statAccuracy: "Accuracy"
+                },
+                hi: {
+                    title: "हिन्दू पौराणिक क्विज",
+                    subtitle: "रामायण, महाभारत और हिन्दू देवताओं का अपना ज्ञान परखें",
+                    welcomeTitle: "हिन्दू पौराणिक क्विज में आपका स्वागत है",
+                    welcomeDesc: "महान महाकाव्य रामायण और महाभारत से प्रश्नों के साथ स्वयं को चुनौती दें, और हिन्दू देवी-देवताओं के बारे में अपने ज्ञान का परीक्षण करें। प्रत्येक क्विज में उत्तर देने की समय सीमा के साथ यादृच्छिक प्रश्न होते हैं।",
+                    difficultyLabel: "कठिनाई स्तर चुनें:",
+                    statUnlimited: "असीमित प्रश्न",
+                    statUnlimitedDesc: "डेटाबेस से यादृच्छिक रूप से उत्पन्न",
+                    statTimeLimit: "समय सीमा",
+                    statTimeLimitDesc: "प्रति प्रश्न",
+                    statHighScore: "उच्चतम स्कोर",
+                    statHighScoreDesc: "आपका व्यक्तिगत सर्वश्रेष्ठ",
+                    startBtn: "क्विज शुरू करें",
+                    statsBtn: "आँकड़े देखें",
+                    questionLabel: "प्रश्न:",
+                    scoreLabel: "स्कोर:",
+                    timeLabel: "समय:",
+                    quitBtn: "क्विज छोड़ें",
+                    nextBtn: "अगला प्रश्न",
+                    resultsTitle: "क्विज पूर्ण हुआ!",
+                    performanceTitle: "आपका प्रदर्शन",
+                    resultTotalLabel: "कुल प्रश्न:",
+                    resultCorrectLabel: "सही उत्तर:",
+                    resultTimeLabel: "लिया गया समय:",
+                    resultAccuracyLabel: "सटीकता:",
+                    resultBonusLabel: "कठिनाई बोनस:",
+                    playAgainText: "फिर से खेलें",
+                    viewStatsText: "आँकड़े देखें",
+                    mainMenuText: "मुख्य मेनू",
+                    footerText1: "हिन्दू पौराणिक क्विज | रामायण, महाभारत और हिन्दू देवताओं का अपना ज्ञान परखें",
+                    footerText2: "सभी प्रश्न पारंपरिक हिन्दू शास्त्रों और पौराणिक कथाओं पर आधारित हैं",
+                    scoreMessages: {
+                        excellent: "🎉 उत्कृष्ट! आप हिन्दू पौराणिक कथाओं के सच्चे विद्वान हैं!",
+                        veryGood: "🌟 बहुत अच्छा! आपको हिन्दू महाकाव्यों का मजबूत ज्ञान है!",
+                        good: "👍 अच्छा प्रयास! हिन्दू पौराणिक कथाओं के बारे में सीखते रहें!",
+                        keepStudying: "📚 पढ़ते रहें! हिन्दू पौराणिक कथाएँ विशाल और आकर्षक हैं!"
+                    },
+                    backBtn: "मुख्य मेनू पर वापस जाएँ",
+                    statQuizzes: "किए गए क्विज",
+                    statQuestions: "उत्तर दिए गए प्रश्न",
+                    statCorrect: "सही उत्तर",
+                    statAccuracy: "सटीकता"
+                }
+            };
+
+            // Difficulty settings with realistic values
+            const difficultySettings = {
+                easy: {
+                    timeLimit: 30,
+                    scoreMultiplier: 1,
+                    questions: 10,
+                    name: "Easy",
+                    bonus: "0%",
+                    description: "Perfect for beginners"
+                },
+                medium: {
+                    timeLimit: 20,
+                    scoreMultiplier: 1.5,
+                    questions: 12,
+                    name: "Medium",
+                    bonus: "+25%",
+                    description: "For intermediate learners"
+                },
+                hard: {
+                    timeLimit: 15,
+                    scoreMultiplier: 2,
+                    questions: 15,
+                    name: "Hard",
+                    bonus: "+50%",
+                    description: "Challenge for experts"
+                }
+            };
+
+            // Quiz Questions Database (English version)
+            const questions = [
+                {
+                    category: "Ramayan",
+                    question: "Who was the author of the original Ramayana?",
+                    options: ["Valmiki", "Ved Vyasa", "Tulsidas", "Kalidasa"],
+                    answer: 0,
+                    explanation: "Valmiki is traditionally credited as the author of the epic Ramayana."
+                },
+                {
+                    category: "Ramayan",
+                    question: "What was the name of Lord Rama's bow?",
+                    options: ["Pinaka", "Gandiva", "Sharanga", "Kodanda"],
+                    answer: 3,
+                    explanation: "Kodanda was the name of Lord Rama's divine bow."
+                },
+                {
+                    category: "Ramayan",
+                    question: "How many years was Lord Rama exiled for?",
+                    options: ["12 years", "14 years", "10 years", "16 years"],
+                    answer: 1,
+                    explanation: "Lord Rama was exiled for 14 years as per his father's promise to Kaikeyi."
+                },
+                {
+                    category: "Ramayan",
+                    question: "Who was Ravana's wife?",
+                    options: ["Mandodari", "Trijata", "Shoorpanakha", "Kaikeyi"],
+                    answer: 0,
+                    explanation: "Mandodari was Ravana's chief consort and queen of Lanka."
+                },
+                {
+                    category: "Ramayan",
+                    question: "Which bird tried to prevent Ravana from kidnapping Sita?",
+                    options: ["Garuda", "Jatayu", "Sampati", "Suparna"],
+                    answer: 1,
+                    explanation: "Jatayu bravely fought Ravana to save Sita but was mortally wounded."
+                },
+                {
+                    category: "Mahabharat",
+                    question: "Who was the author of Mahabharata?",
+                    options: ["Valmiki", "Ved Vyasa", "Tulsidas", "Vishvamitra"],
+                    answer: 1,
+                    explanation: "Ved Vyasa is credited with composing the Mahabharata."
+                },
+                {
+                    category: "Mahabharat",
+                    question: "What was the name of the divine weapon given to Arjuna by Lord Shiva?",
+                    options: ["Brahmastra", "Pashupatastra", "Sudarshana Chakra", "Narayanastra"],
+                    answer: 1,
+                    explanation: "Pashupatastra was the most powerful weapon of Lord Shiva, given to Arjuna."
+                },
+                {
+                    category: "Mahabharat",
+                    question: "How many days did the Kurukshetra war last?",
+                    options: ["16 days", "18 days", "20 days", "22 days"],
+                    answer: 1,
+                    explanation: "The great war of Kurukshetra lasted for 18 days."
+                },
+                {
+                    category: "Mahabharat",
+                    question: "Who was the teacher of the Kauravas and Pandavas?",
+                    options: ["Dronacharya", "Kripacharya", "Parashurama", "Balarama"],
+                    answer: 0,
+                    explanation: "Dronacharya was the royal guru who taught both the Kauravas and Pandavas."
+                },
+                {
+                    category: "Mahabharat",
+                    question: "What was the name of Abhimanyu's wife?",
+                    options: ["Uttara", "Subhadra", "Draupadi", "Devaki"],
+                    answer: 0,
+                    explanation: "Uttara was the wife of Abhimanyu and mother of Parikshit."
+                },
+                {
+                    category: "Hindu Gods",
+                    question: "Which Hindu god is known as the preserver of the universe?",
+                    options: ["Brahma", "Vishnu", "Shiva", "Ganesha"],
+                    answer: 1,
+                    explanation: "Lord Vishnu is the preserver in the Hindu trinity (Trimurti)."
+                },
+                {
+                    category: "Hindu Gods",
+                    question: "Who is the goddess of wealth and prosperity in Hinduism?",
+                    options: ["Saraswati", "Durga", "Lakshmi", "Kali"],
+                    answer: 2,
+                    explanation: "Goddess Lakshmi is worshipped as the deity of wealth and prosperity."
+                },
+                {
+                    category: "Hindu Gods",
+                    question: "Which god is known as the remover of obstacles?",
+                    options: ["Kartikeya", "Hanuman", "Ganesha", "Shani"],
+                    answer: 2,
+                    explanation: "Lord Ganesha is revered as Vighnaharta, the remover of obstacles."
+                },
+                {
+                    category: "Hindu Gods",
+                    question: "What is the name of Shiva's celestial dance?",
+                    options: ["Bharatanatyam", "Kathak", "Tandava", "Lasya"],
+                    answer: 2,
+                    explanation: "Tandava is the divine dance performed by Lord Shiva."
+                },
+                {
+                    category: "Hindu Gods",
+                    question: "Which avatar of Vishnu is known as the fish incarnation?",
+                    options: ["Kurma", "Matsya", "Varaha", "Narasimha"],
+                    answer: 1,
+                    explanation: "Matsya is the fish avatar, the first of Vishnu's ten avatars."
+                },
+                {
+                    category: "Ramayan",
+                    question: "Who was the mother of Lord Rama?",
+                    options: ["Kausalya", "Sumitra", "Kaikeyi", "Sita"],
+                    answer: 0,
+                    explanation: "Kausalya was Lord Rama's mother and the chief queen of King Dasharatha."
+                },
+                {
+                    category: "Mahabharat",
+                    question: "What was the name of the palace built for the Pandavas by the Kauravas?",
+                    options: ["Indraprastha", "Hastinapur", "Lakshagriha", "Varanavata"],
+                    answer: 2,
+                    explanation: "Lakshagriha was the lac palace built to burn the Pandavas alive."
+                },
+                {
+                    category: "Hindu Gods",
+                    question: "Who is the goddess of knowledge, music, and arts?",
+                    options: ["Lakshmi", "Saraswati", "Parvati", "Durga"],
+                    answer: 1,
+                    explanation: "Goddess Saraswati is the deity of knowledge, music, arts, and wisdom."
+                },
+                {
+                    category: "Ramayan",
+                    question: "Which monkey helped Lord Rama by building the bridge to Lanka?",
+                    options: ["Hanuman", "Sugriva", "Nala", "Angada"],
+                    answer: 2,
+                    explanation: "Nala, son of Vishwakarma, constructed the Rama Setu (bridge) to Lanka."
+                },
+                {
+                    category: "Mahabharat",
+                    question: "Who was the charioteer of Arjuna during the Kurukshetra war?",
+                    options: ["Krishna", "Balarama", "Shiva", "Indra"],
+                    answer: 0,
+                    explanation: "Lord Krishna served as Arjuna's charioteer and guide during the war."
+                }
+            ];
+
+            // Hindi questions database
+            const hindiQuestions = [
+                {
+                    category: "रामायण",
+                    question: "मूल रामायण के लेखक कौन थे?",
+                    options: ["वाल्मीकि", "वेद व्यास", "तुलसीदास", "कालिदास"],
+                    answer: 0,
+                    explanation: "वाल्मीकि को महाकाव्य रामायण के मूल लेखक के रूप में जाना जाता है।"
+                },
+                {
+                    category: "रामायण",
+                    question: "भगवान राम के धनुष का क्या नाम था?",
+                    options: ["पिनाक", "गांडीव", "शारंग", "कोदंड"],
+                    answer: 3,
+                    explanation: "कोदंड भगवान राम के दिव्य धनुष का नाम था।"
+                },
+                {
+                    category: "रामायण",
+                    question: "भगवान राम कितने वर्षों के लिए वनवास गए थे?",
+                    options: ["12 वर्ष", "14 वर्ष", "10 वर्ष", "16 वर्ष"],
+                    answer: 1,
+                    explanation: "भगवान राम अपने पिता के कैकेयी को दिए वचन के कारण 14 वर्ष के लिए वनवास गए थे।"
+                },
+                {
+                    category: "रामायण",
+                    question: "रावण की पत्नी कौन थी?",
+                    options: ["मंदोदरी", "त्रिजटा", "शूर्पणखा", "कैकेयी"],
+                    answer: 0,
+                    explanation: "मंदोदरी रावण की मुख्य पत्नी और लंका की रानी थीं।"
+                },
+                {
+                    category: "रामायण",
+                    question: "किस पक्षी ने रावण को सीता का हरण रोकने की कोशिश की?",
+                    options: ["गरुड़", "जटायु", "संपाति", "सुपर्ण"],
+                    answer: 1,
+                    explanation: "जटायु ने सीता को बचाने के लिए रावण से बहादुरी से लड़ाई लड़ी लेकिन घायल हो गए।"
+                },
+                {
+                    category: "महाभारत",
+                    question: "महाभारत के लेखक कौन थे?",
+                    options: ["वाल्मीकि", "वेद व्यास", "तुलसीदास", "विश्वामित्र"],
+                    answer: 1,
+                    explanation: "वेद व्यास को महाभारत की रचना का श्रेय दिया जाता है।"
+                },
+                {
+                    category: "महाभारत",
+                    question: "भगवान शिव द्वारा अर्जुन को दिए गए दिव्य अस्त्र का क्या नाम था?",
+                    options: ["ब्रह्मास्त्र", "पाशुपतास्त्र", "सुदर्शन चक्र", "नारायणास्त्र"],
+                    answer: 1,
+                    explanation: "पाशुपतास्त्र भगवान शिव का सबसे शक्तिशाली अस्त्र था, जो अर्जुन को दिया गया था।"
+                },
+                {
+                    category: "महाभारत",
+                    question: "कुरुक्षेत्र युद्ध कितने दिनों तक चला?",
+                    options: ["16 दिन", "18 दिन", "20 दिन", "22 दिन"],
+                    answer: 1,
+                    explanation: "कुरुक्षेत्र का महायुद्ध 18 दिनों तक चला।"
+                },
+                {
+                    category: "महाभारत",
+                    question: "कौरवों और पांडवों के गुरु कौन थे?",
+                    options: ["द्रोणाचार्य", "कृपाचार्य", "परशुराम", "बलराम"],
+                    answer: 0,
+                    explanation: "द्रोणाचार्य राजगुरु थे जिन्होंने कौरवों और पांडवों दोनों को शिक्षा दी।"
+                },
+                {
+                    category: "महाभारत",
+                    question: "अभिमन्यु की पत्नी का क्या नाम था?",
+                    options: ["उत्तरा", "सुभद्रा", "द्रौपदी", "देवकी"],
+                    answer: 0,
+                    explanation: "उत्तरा अभिमन्यु की पत्नी और परीक्षित की माँ थीं।"
+                }
+            ];
+
+            // Game state
+            let currentLanguage = 'en';
+            let currentDifficulty = 'easy';
+            let currentQuestionIndex = 0;
+            let score = 0;
+            let timer;
+            let timeLeft = 30;
+            let selectedOption = null;
+            let questionsAnswered = 0;
+            let totalQuestions = 10;
+            let startTime;
+            let usedQuestions = []; // Track used questions to avoid repeats
+            let gameStats = {
+                totalQuizzes: 0,
+                highScore: 0,
+                totalQuestionsAnswered: 0,
+                totalCorrectAnswers: 0,
+                playerLevel: 1,
+                playerXP: 0,
+                xpNeeded: 100,
+                lastPlayed: null,
+                achievements: []
+            };
+
+            // DOM Elements
+            const startDashboard = document.getElementById('startDashboard');
+            const quizDashboard = document.getElementById('quizDashboard');
+            const resultsDashboard = document.getElementById('resultsDashboard');
+            const feedbackModal = document.getElementById('feedbackModal');
+            const achievementBadge = document.getElementById('achievementBadge');
+            
+            // Initialize function
+            function init() {
+                console.log('🚀 Initializing quiz...');
+                loadStats();
+                setupEventListeners();
+                updateUI();
+                console.log('✅ Quiz initialized successfully');
+            }
+
+            // Load game stats
+            function loadStats() {
+                const savedStats = localStorage.getItem('hinduMythologyQuizStats');
+                if (savedStats) {
+                    try {
+                        const parsed = JSON.parse(savedStats);
+                        gameStats = { ...gameStats, ...parsed };
+                        updateStatsDisplay();
+                    } catch (e) {
+                        console.error('Error loading stats:', e);
+                    }
+                }
+                
+                // Load preferences
+                const savedLang = localStorage.getItem('quizLanguage') || 'en';
+                const savedDiff = localStorage.getItem('quizDifficulty') || 'easy';
+                
+                changeLanguage(savedLang);
+                changeDifficulty(savedDiff);
+            }
+
+            // Save game stats
+            function saveStats() {
+                try {
+                    localStorage.setItem('hinduMythologyQuizStats', JSON.stringify(gameStats));
+                    localStorage.setItem('quizLanguage', currentLanguage);
+                    localStorage.setItem('quizDifficulty', currentDifficulty);
+                } catch (e) {
+                    console.error('Error saving stats:', e);
+                }
+            }
+
+            // Update stats display
+            function updateStatsDisplay() {
+                document.getElementById('highScore').textContent = gameStats.highScore;
+                document.getElementById('playerLevel').textContent = gameStats.playerLevel;
+                document.getElementById('playerXP').textContent = gameStats.playerXP;
+                document.getElementById('xpNeeded').textContent = gameStats.xpNeeded;
+                document.getElementById('quizzesTaken').textContent = gameStats.totalQuizzes;
+                
+                // Update progress bar
+                const xpPercent = (gameStats.playerXP / gameStats.xpNeeded) * 100;
+                document.getElementById('progressBar').style.width = `${Math.min(xpPercent, 100)}%`;
+                
+                // Format last played date
+                if (gameStats.lastPlayed) {
+                    const date = new Date(gameStats.lastPlayed);
+                    const formatted = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                    document.getElementById('lastPlayed').textContent = formatted;
+                } else {
+                    document.getElementById('lastPlayed').textContent = 'Never';
+                }
+            }
+
+            // Change language
+            function changeLanguage(lang) {
+                currentLanguage = lang;
+                
+                // Update buttons
+                document.getElementById('langEnglish').classList.toggle('active', lang === 'en');
+                document.getElementById('langHindi').classList.toggle('active', lang === 'hi');
+                
+                // Update all text
+                const t = translations[lang];
+                Object.keys(t).forEach(key => {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        if (typeof t[key] === 'object') {
+                            // Handle nested objects (like scoreMessages)
+                            if (key === 'scoreMessages') {
+                                // We'll handle this separately in showResults
+                                return;
+                            }
+                        } else {
+                            element.textContent = t[key];
+                        }
+                    }
+                });
+                
+                // Update time limit text
+                updateTimeLimitText();
+                
+                saveStats();
+            }
+
+            // Change difficulty
+            function changeDifficulty(level) {
+                currentDifficulty = level;
+                
+                // Update buttons
+                document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.level === level);
+                });
+                
+                // Update current difficulty display
+                document.getElementById('currentDifficulty').textContent = difficultySettings[level].name;
+                
+                // Update time limit text
+                updateTimeLimitText();
+                
+                saveStats();
+            }
+
+            // Update time limit text based on difficulty
+            function updateTimeLimitText() {
+                const settings = difficultySettings[currentDifficulty];
+                document.getElementById('timeLimitText').textContent = `${settings.timeLimit}s`;
+            }
+
+            // Setup event listeners
+            function setupEventListeners() {
+                // Language buttons
+                document.getElementById('langEnglish').addEventListener('click', () => changeLanguage('en'));
+                document.getElementById('langHindi').addEventListener('click', () => changeLanguage('hi'));
+                
+                // Difficulty buttons
+                document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                    btn.addEventListener('click', () => changeDifficulty(btn.dataset.level));
+                });
+                
+                // Main buttons
+                document.getElementById('startBtn').addEventListener('click', startQuiz);
+                document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+                document.getElementById('quitBtn').addEventListener('click', quitQuiz);
+                document.getElementById('playAgainBtn').addEventListener('click', restartQuiz);
+                document.getElementById('statsBtn').addEventListener('click', showStats);
+                document.getElementById('exitBtn').addEventListener('click', showStartDashboard);
+                document.getElementById('viewStatsBtn').addEventListener('click', showStats);
+                document.getElementById('modalCloseBtn').addEventListener('click', () => {
+                    feedbackModal.style.display = 'none';
+                });
+                
+                // Close achievement badge after 3 seconds
+                achievementBadge.addEventListener('click', () => {
+                    achievementBadge.style.display = 'none';
+                });
+            }
+
+            // Update UI elements
+            function updateUI() {
+                updateStatsDisplay();
+            }
+
+            // Start quiz
+            function startQuiz() {
+                console.log('🎮 Starting quiz...');
+                
+                // Reset game state
+                score = 0;
+                questionsAnswered = 0;
+                selectedOption = null;
+                usedQuestions = []; // Reset used questions
+                startTime = new Date();
+                
+                // Set total questions based on difficulty
+                totalQuestions = difficultySettings[currentDifficulty].questions;
+                
+                // Update displays
+                document.getElementById('totalQuestions').textContent = totalQuestions;
+                document.getElementById('currentScore').textContent = score;
+                document.getElementById('currentQuestion').textContent = 1;
+                
+                // Show quiz dashboard
+                startDashboard.style.display = 'none';
+                resultsDashboard.style.display = 'none';
+                quizDashboard.style.display = 'block';
+                
+                // Load first question
+                loadQuestion();
+                
+                // Update last played
+                gameStats.lastPlayed = new Date().toISOString();
+                saveStats();
+            }
+
+            // Load question
+            function loadQuestion() {
+                // Reset state
+                selectedOption = null;
+                document.getElementById('nextBtn').disabled = true;
+                
+                // Get questions based on language
+                const questionPool = currentLanguage === 'hi' ? hindiQuestions : questions;
+                
+                // Get random question (avoid repeats in same quiz)
+                let question;
+                let attempts = 0;
+                let randomIndex;
+                
+                do {
+                    randomIndex = Math.floor(Math.random() * questionPool.length);
+                    question = questionPool[randomIndex];
+                    attempts++;
+                    if (attempts > 100) break; // Safety check
+                } while (usedQuestions.includes(randomIndex));
+                
+                // Add to used questions
+                usedQuestions.push(randomIndex);
+                
+                // Update question display
+                document.getElementById('questionText').textContent = question.question;
+                document.getElementById('questionCategory').textContent = question.category;
+                document.getElementById('currentQuestion').textContent = questionsAnswered + 1;
+                
+                // Clear and create options
+                const optionsContainer = document.getElementById('optionsContainer');
+                optionsContainer.innerHTML = '';
+                
+                const letters = ['A', 'B', 'C', 'D'];
+                question.options.forEach((option, index) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option';
+                    optionElement.dataset.index = index;
+                    optionElement.dataset.letter = letters[index];
+                    
+                    const optionText = document.createElement('span');
+                    optionText.textContent = option;
+                    optionElement.appendChild(optionText);
+                    
+                    optionElement.addEventListener('click', () => selectOption(optionElement, index));
+                    optionsContainer.appendChild(optionElement);
+                });
+                
+                // Update progress
+                const progressPercent = (questionsAnswered / totalQuestions) * 100;
+                document.getElementById('quizProgressBar').style.width = `${progressPercent}%`;
+                
+                // Start timer
+                timeLeft = difficultySettings[currentDifficulty].timeLimit;
+                document.getElementById('timer').textContent = timeLeft;
+                document.getElementById('timerDisplay').classList.remove('warning');
+                clearInterval(timer);
+                startTimer();
+            }
+
+            // Start timer
+            function startTimer() {
+                timer = setInterval(() => {
+                    timeLeft--;
+                    document.getElementById('timer').textContent = timeLeft;
+                    
+                    // Warning when time is low
+                    if (timeLeft <= 10) {
+                        document.getElementById('timerDisplay').classList.add('warning');
+                    }
+                    
+                    // Time's up
+                    if (timeLeft <= 0) {
+                        clearInterval(timer);
+                        if (selectedOption === null) {
+                            // Auto-select wrong answer
+                            const options = document.querySelectorAll('.option');
+                            if (options.length > 0) {
+                                options[0].classList.add('selected');
+                                selectedOption = 0;
+                                setTimeout(() => showAnswer(false), 500);
+                            }
+                        }
+                    }
+                }, 1000);
+            }
+
+            // Select option
+            function selectOption(optionElement, index) {
+                if (selectedOption !== null) return;
+                
+                // Mark selected
+                selectedOption = index;
+                optionElement.classList.add('selected');
+                document.getElementById('nextBtn').disabled = false;
+                
+                // Clear timer
+                clearInterval(timer);
+                document.getElementById('timerDisplay').classList.remove('warning');
+                
+                // Show answer after delay
+                setTimeout(() => {
+                    const questionPool = currentLanguage === 'hi' ? hindiQuestions : questions;
+                    const question = questionPool.find(q => q.question === document.getElementById('questionText').textContent);
+                    const isCorrect = index === question.answer;
+                    showAnswer(isCorrect);
+                }, 1000);
+            }
+
+            // Show answer
+            function showAnswer(isCorrect) {
+                const options = document.querySelectorAll('.option');
+                const questionPool = currentLanguage === 'hi' ? hindiQuestions : questions;
+                const question = questionPool.find(q => q.question === document.getElementById('questionText').textContent);
+                
+                if (!question) {
+                    console.error('Question not found!');
+                    return;
+                }
+                
+                // Mark correct and wrong answers
+                options.forEach((option, index) => {
+                    if (index === question.answer) {
+                        option.classList.add('correct');
+                    } else if (index === selectedOption && !isCorrect) {
+                        option.classList.add('wrong');
+                    }
+                    option.style.pointerEvents = 'none';
+                });
+                
+                // Update score
+                if (isCorrect) {
+                    const basePoints = 10;
+                    const timeBonus = Math.floor(timeLeft / 5); // Bonus for answering quickly
+                    const difficultyMultiplier = difficultySettings[currentDifficulty].scoreMultiplier;
+                    const points = Math.floor((basePoints + timeBonus) * difficultyMultiplier);
+                    
+                    score += points;
+                    document.getElementById('currentScore').textContent = score;
+                }
+                
+                // Update stats
+                questionsAnswered++;
+                gameStats.totalQuestionsAnswered++;
+                if (isCorrect) gameStats.totalCorrectAnswers++;
+                
+                // Update high score
+                if (score > gameStats.highScore) {
+                    gameStats.highScore = score;
+                    document.getElementById('highScore').textContent = score;
+                }
+                
+                // Check if quiz is complete
+                if (questionsAnswered >= totalQuestions) {
+                    setTimeout(showResults, 2000);
+                } else {
+                    document.getElementById('nextBtn').disabled = false;
+                }
+                
+                saveStats();
+            }
+
+            // Next question
+            function nextQuestion() {
+                if (questionsAnswered >= totalQuestions) {
+                    showResults();
+                    return;
+                }
+                loadQuestion();
+            }
+
+            // Show results
+            function showResults() {
+                // Calculate results
+                const endTime = new Date();
+                const timeTaken = Math.floor((endTime - startTime) / 1000);
+                const correctAnswers = Math.floor(score / 10);
+                const accuracy = Math.round((correctAnswers / totalQuestions) * 100);
+                
+                // Update results display
+                document.getElementById('finalScore').textContent = score;
+                document.getElementById('resultTotal').textContent = totalQuestions;
+                document.getElementById('resultCorrect').textContent = correctAnswers;
+                document.getElementById('resultTime').textContent = `${timeTaken}s`;
+                document.getElementById('resultAccuracy').textContent = `${accuracy}%`;
+                document.getElementById('resultBonus').textContent = difficultySettings[currentDifficulty].bonus;
+                
+                // Set score message
+                const t = translations[currentLanguage];
+                let message = '';
+                if (accuracy >= 90) message = t.scoreMessages.excellent;
+                else if (accuracy >= 70) message = t.scoreMessages.veryGood;
+                else if (accuracy >= 50) message = t.scoreMessages.good;
+                else message = t.scoreMessages.keepStudying;
+                
+                document.getElementById('scoreMessage').textContent = message;
+                
+                // Update player XP and level
+                const xpEarned = Math.floor(score / 2);
+                gameStats.playerXP += xpEarned;
+                
+                // Check for level up
+                while (gameStats.playerXP >= gameStats.xpNeeded) {
+                    gameStats.playerXP -= gameStats.xpNeeded;
+                    gameStats.playerLevel++;
+                    gameStats.xpNeeded = Math.floor(gameStats.xpNeeded * 1.5);
+                    
+                    // Show level up feedback
+                    showFeedback(`Level Up! You've reached Level ${gameStats.playerLevel}`, 'Congratulations! Keep learning!');
+                }
+                
+                // Update total quizzes
+                gameStats.totalQuizzes++;
+                
+                // Check for achievements
+                checkAchievements(accuracy, score, timeTaken);
+                
+                // Save stats
+                saveStats();
+                updateStatsDisplay();
+                
+                // Show results dashboard
+                quizDashboard.style.display = 'none';
+                resultsDashboard.style.display = 'block';
+                
+                // Show feedback for high scores
+                if (accuracy >= 80) {
+                    setTimeout(() => {
+                        showFeedback('Excellent Performance!', `You scored ${score} points with ${accuracy}% accuracy!`);
+                    }, 1000);
+                }
+            }
+
+            // Show feedback modal
+            function showFeedback(title, message) {
+                document.getElementById('feedbackTitle').textContent = title;
+                document.getElementById('feedbackMessage').textContent = message;
+                feedbackModal.style.display = 'flex';
+                
+                // Auto-hide after 3 seconds
+                setTimeout(() => {
+                    feedbackModal.style.display = 'none';
+                }, 3000);
+            }
+
+            // Check achievements
+            function checkAchievements(accuracy, score, timeTaken) {
+                // First quiz achievement
+                if (gameStats.totalQuizzes === 1 && !gameStats.achievements.includes('firstQuiz')) {
+                    gameStats.achievements.push('firstQuiz');
+                    showAchievement('First Steps', 'Complete your first quiz!');
+                }
+                
+                // High score achievement
+                if (score >= 80 && !gameStats.achievements.includes('highScorer')) {
+                    gameStats.achievements.push('highScorer');
+                    showAchievement('High Scorer', 'Score 80+ points in a quiz!');
+                }
+                
+                // Perfect score achievement
+                if (accuracy === 100 && !gameStats.achievements.includes('perfectionist')) {
+                    gameStats.achievements.push('perfectionist');
+                    showAchievement('Perfectionist', 'Get 100% accuracy!');
+                }
+                
+                // Fast completion achievement
+                if (timeTaken < 120 && !gameStats.achievements.includes('speedDemon')) {
+                    gameStats.achievements.push('speedDemon');
+                    showAchievement('Speed Demon', 'Complete quiz in under 2 minutes!');
+                }
+            }
+
+            // Show achievement
+            function showAchievement(title, description) {
+                document.getElementById('achievementMessage').textContent = `${title}: ${description}`;
+                achievementBadge.style.display = 'block';
+                
+                // Auto-hide after 5 seconds
+                setTimeout(() => {
+                    achievementBadge.style.display = 'none';
+                }, 5000);
+            }
+
+            // Restart quiz
+            function restartQuiz() {
+                startQuiz();
+            }
+
+            // Quit quiz
+            function quitQuiz() {
+                const t = translations[currentLanguage];
+                const message = currentLanguage === 'hi' 
+                    ? "क्या आप वाकई क्विज छोड़ना चाहते हैं? आपकी वर्तमान प्रगति खो जाएगी।"
+                    : "Are you sure you want to quit? Your current progress will be lost.";
+                
+                if (confirm(message)) {
+                    showStartDashboard();
+                }
+            }
+
+            // Show start dashboard
+            function showStartDashboard() {
+                quizDashboard.style.display = 'none';
+                resultsDashboard.style.display = 'none';
+                startDashboard.style.display = 'flex';
+                updateUI();
+            }
+
+            // Show statistics
+            function showStats() {
+                const t = translations[currentLanguage];
+                const accuracy = gameStats.totalQuestionsAnswered > 0 
+                    ? Math.round((gameStats.totalCorrectAnswers / gameStats.totalQuestionsAnswered) * 100)
+                    : 0;
+                
+                const statsHTML = `
+                    <div class="dashboard">
+                        <h2>${t.performanceTitle}</h2>
+                        
+                        <div class="stats-container">
+                            <div class="stat-box">
+                                <i class="fas fa-chart-line"></i>
+                                <h3>${t.statQuizzes}</h3>
+                                <p>${gameStats.totalQuizzes}</p>
+                                <div class="stat-desc">Total quizzes completed</div>
+                            </div>
+                            <div class="stat-box">
+                                <i class="fas fa-trophy"></i>
+                                <h3>${t.statHighScore}</h3>
+                                <p>${gameStats.highScore}</p>
+                                <div class="stat-desc">Best score achieved</div>
+                            </div>
+                            <div class="stat-box">
+                                <i class="fas fa-question-circle"></i>
+                                <h3>${t.statQuestions}</h3>
+                                <p>${gameStats.totalQuestionsAnswered}</p>
+                                <div class="stat-desc">Total questions answered</div>
+                            </div>
+                            <div class="stat-box">
+                                <i class="fas fa-check-circle"></i>
+                                <h3>${t.statCorrect}</h3>
+                                <p>${gameStats.totalCorrectAnswers}</p>
+                                <div class="stat-desc">Correct answers given</div>
+                            </div>
+                            <div class="stat-box">
+                                <i class="fas fa-percentage"></i>
+                                <h3>${t.statAccuracy}</h3>
+                                <p>${accuracy}%</p>
+                                <div class="stat-desc">Overall accuracy rate</div>
+                            </div>
+                            <div class="stat-box">
+                                <i class="fas fa-medal"></i>
+                                <h3>Achievements</h3>
+                                <p>${gameStats.achievements.length}/4</p>
+                                <div class="stat-desc">Unlocked achievements</div>
+                            </div>
+                        </div>
+                        
+                        <div class="btn-container">
+                            <button class="btn" id="backBtn">
+                                <i class="fas fa-arrow-left"></i> ${t.backBtn}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                startDashboard.innerHTML = statsHTML;
+                startDashboard.style.display = 'flex';
+                
+                // Add back button event
+                document.getElementById('backBtn').addEventListener('click', () => {
+                    location.reload();
+                });
+            }
+
+            // Initialize the quiz
+            init();
+        });
+    </script>
+	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6860947557550298"
+     crossorigin="anonymous"></script>
+<!-- top add -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-6860947557550298"
+     data-ad-slot="5412131127"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+<!-- Fixed Bottom Ad -->
+<div style="position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(255,255,255,0.95); padding: 10px 0; text-align: center; z-index: 9999; box-shadow: 0 -2px 10px rgba(0,0,0,0.1);">
+    <div style="margin: 0 auto; max-width: 728px;">
+        <script>
+            atOptions = {
+                'key': '6028455feb87de663f3aab607c28a150',
+                'format': 'iframe',
+                'height': 90,
+                'width': 728,
+                'params': {}
+            };
+        </script>
+        <script src="https://www.highperformanceformat.com/6028455feb87de663f3aab607c28a150/invoke.js"></script>
+    </div>
+</div>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6860947557550298"
+     crossorigin="anonymous"></script>
+<!-- bottom ad -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-6860947557550298"
+     data-ad-slot="1281314424"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6860947557550298"
+     crossorigin="anonymous"></script>
+<!-- side -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-6860947557550298"
+     data-ad-slot="2382712917"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+</body>
+</html>
+<script>
+  atOptions = {
+    'key' : '6028455feb87de663f3aab607c28a150',
+    'format' : 'iframe',
+    'height' : 20,
+    'width' : 100,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/6028455feb87de663f3aab607c28a150/invoke.js"></script>
+<script src="https://pl28654650.effectivegatecpm.com/b6/e8/fb/b6e8fb2c891a547f15d843e316b9fef2.js"></script>
